@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+      img {
+        max-width: 90%;
+        height: auto;
+        margin-top: 20px;
+      }
+      input {
+        padding: 8px;
+        font-size: 16px;
+        width: 250px;
+      }
+      button {
+        margin-top: 10px;
+        padding: 8px 16px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Type a Name</h2>
+    <input type="text" id="nameInput" placeholder="Enter a name">
+    <button onclick="showImage()">Show Image</button>
+    <div id="imageContainer"></div>
+
+    <script>
+      function showImage() {
+        const name = document.getElementById("nameInput").value.trim();
+        const container = document.getElementById("imageContainer");
+        container.innerHTML = "";
+
+        if (name === "Phan Phú Thịnh") {
+          container.innerHTML = '<img src="thinhgay.jpg" alt="Thịnh">';
+        } else if (name === "Nguyễn Đình Lê Huy" || name === "Huỳnh Hồ Bảo Duy") {
+          container.innerHTML = '<img src="duyvahuy.jpg" alt="Duy và Huy">';
+        } else {
+          container.innerHTML = '<p>No image found for this name.</p>';
+        }
+      }
+    </script>
+  </body>
+</html>
